@@ -1,0 +1,175 @@
+/* pages/order/pay/pay.wxss */
+.pay-container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+/* 页面标题 */
+.page-header {
+  background-color: #fff;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 订单金额 */
+.amount-section {
+  background-color: #fff;
+  padding: 40rpx 30rpx;
+  margin-top: 20rpx;
+  text-align: center;
+}
+
+.amount-label {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.amount-value {
+  font-size: 64rpx;
+  font-weight: bold;
+  color: #fa4126;
+}
+
+/* 支付方式选择 */
+.payment-section {
+  background-color: #fff;
+  margin-top: 20rpx;
+  padding: 20rpx 0;
+}
+
+.section-title {
+  padding: 0 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.payment-item:last-child {
+  border-bottom: none;
+}
+
+.payment-info {
+  display: flex;
+  align-items: center;
+}
+
+.payment-icon {
+  margin-right: 20rpx;
+}
+
+.icon {
+  font-size: 64rpx;
+}
+
+.payment-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.payment-name {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.payment-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.payment-select {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  border: 1rpx solid #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+}
+
+.selected {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  background-color: #fa4126;
+  color: #fff;
+  font-size: 32rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.unselected {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  border: 1rpx solid #ddd;
+  background-color: #fff;
+}
+
+/* 底部支付按钮 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx;
+  background-color: #fff;
+  border-top: 1rpx solid #eee;
+}
+
+.pay-btn {
+  background-color: #fa4126;
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: bold;
+  text-align: center;
+  padding: 25rpx;
+  border-radius: 10rpx;
+}
+
+/* 禁用状态 */
+.pay-btn.disabled {
+  background-color: #ccc;
+  color: #999;
+}
+
+/* 加载状态 */
+.loading {
+  display: inline-block;
+  width: 30rpx;
+  height: 30rpx;
+  border: 3rpx solid #fff;
+  border-top: 3rpx solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 10rpx;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

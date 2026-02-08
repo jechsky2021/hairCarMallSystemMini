@@ -1,0 +1,10 @@
+<view class="quantity-selector">
+  <view class="quantity-btn decrease" bindtap="onDecrease" disabled="{{disabled || currentValue <= min}}">-</view>
+  <input class="quantity-input" 
+         value="{{currentValue}}" 
+         type="text" 
+         bindinput="onInput" 
+         placeholder="1" 
+         disabled="{{disabled}}" />
+  <view class="quantity-btn increase" bindtap="onIncrease" disabled="{{disabled || currentValue >= max}}">+</view>
+</view>

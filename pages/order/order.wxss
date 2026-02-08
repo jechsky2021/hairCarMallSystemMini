@@ -1,0 +1,253 @@
+/* pages/order/order.wxss */
+
+/* 订单页面容器样式 */
+.order-container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 20rpx;
+}
+
+/* 订单状态筛选样式 */
+.order-filter {
+  display: flex;
+  background-color: #fff;
+  border-bottom: 1rpx solid #eee;
+  padding: 0 10rpx;
+}
+
+.order-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-item {
+  flex: 1;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+  text-align: center;
+}
+
+.filter-item.active {
+  color: #e64340;
+  font-weight: bold;
+}
+
+.filter-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background-color: #e64340;
+  border-radius: 2rpx;
+}
+
+/* 订单列表为空时显示样式 */
+.order-empty {
+  text-align: center;
+  padding: 100rpx 20rpx;
+  color: #999;
+  font-size: 32rpx;
+  background-color: transparent;
+}
+
+.order-empty-icon {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.order-empty-text {
+  margin-bottom: 40rpx;
+  display: block;
+}
+
+.order-empty-btn {
+  background-color: #e64340;
+  color: #fff;
+  padding: 15rpx 40rpx;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  display: inline-block;
+}
+
+/* 订单列表样式 */
+.order-list {
+  margin: 20rpx;
+  background-color: transparent;
+}
+
+/* 订单项样式 */
+.order-item {
+  background-color: #fff;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+/* 订单头部样式 */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.order-id {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.order-status-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.order-status {
+  font-size: 28rpx;
+  color: #e64340;
+  font-weight: bold;
+  margin-bottom: 5rpx;
+}
+
+.countdown {
+  font-size: 24rpx;
+  color: #ff9500;
+  font-weight: bold;
+}
+
+/* 订单商品列表样式 */
+.order-goods {
+  margin-bottom: 20rpx;
+}
+
+/* 订单商品项样式 */
+.order-goods-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.order-goods-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 商品图片样式 */
+.order-goods-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+  object-fit: cover;
+}
+
+/* 商品信息样式 */
+.order-goods-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 10rpx;
+  min-height: 130rpx;
+}
+
+/* 商品名称样式 */
+.order-goods-name {
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 40rpx;
+}
+
+/* 商品规格样式 */
+.order-goods-spec {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+/* 商品价格样式 */
+.order-goods-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-goods-price-value {
+  font-size: 32rpx;
+  color: #e64340;
+  font-weight: bold;
+}
+
+.order-goods-quantity {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 订单底部样式 */
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.order-total-price {
+  font-size: 32rpx;
+  color: #333;
+}
+
+.order-total-price::before {
+  content: "";
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 订单操作按钮样式 */
+.order-actions {
+  display: flex;
+}
+
+.order-action-btn {
+  padding: 10rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  margin-left: 10rpx;
+}
+
+.order-action-btn-primary {
+  background-color: #e64340;
+  color: #fff;
+}
+
+.order-action-btn-secondary {
+  background-color: #f5f5f5;
+  color: #666;
+  border: 1rpx solid #eee;
+}
+
+.order-action-btn-danger {
+  background-color: #e64340;
+  color: #fff;
+}
+
+/* 没有更多数据提示样式 */
+.no-more-tip {
+  text-align: center;
+  padding: 30rpx 0;
+  color: #999;
+  font-size: 28rpx;
+  background-color: transparent;
+}

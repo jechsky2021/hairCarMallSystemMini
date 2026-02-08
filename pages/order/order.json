@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "payment-selector": "../../components/payment-selector/payment-selector"
+  },
+  "enablePullDownRefresh": true
+}

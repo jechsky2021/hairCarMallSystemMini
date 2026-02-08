@@ -1,0 +1,79 @@
+/* 搜索页面样式 */
+.search-page {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 搜索框区域 */
+.search-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.search-input-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 0 20rpx;
+  margin-right: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.search-input {
+  flex: 1;
+  height: 60rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.search-btn {
+  font-size: 28rpx;
+  color: #666;
+  padding-left: 20rpx;
+  border-left: 1rpx solid #eee;
+  margin-left: 20rpx;
+}
+
+.cancel-btn {
+  font-size: 28rpx;
+  color: #666;
+  padding: 0 10rpx;
+}
+
+/* 热门搜索区域 */
+.hot-search {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.hot-search-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+
+.hot-search-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.hot-search-item {
+  padding: 15rpx 30rpx;
+  background-color: #f5f5f5;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  color: #666;
+  white-space: nowrap;
+}
+
+.hot-search-item:hover {
+  background-color: #e8e8e8;
+}

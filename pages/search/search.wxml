@@ -1,0 +1,21 @@
+<!-- 搜索页面 -->
+<view class="search-page">
+  <!-- 搜索框区域 -->
+  <view class="search-header">
+    <view class="search-input-container">
+      <input class="search-input" placeholder="搜索商品" value="{{searchValue}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" />
+      <view class="search-btn" bindtap="onSearchConfirm">搜索</view>
+    </view>
+    <view class="cancel-btn" bindtap="onCancel">取消</view>
+  </view>
+  
+  <!-- 热门搜索区域 -->
+  <view class="hot-search">
+    <view class="hot-search-title">热门搜索</view>
+    <view class="hot-search-list">
+      <view wx:for="{{hotSearchList}}" wx:key="index" class="hot-search-item" bindtap="onHotSearchTap" data-keyword="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+<!--pages/firstLogin/firstLogin.wxml-->
+<view class="login-container">
+  <!-- 应用图标 -->
+  <view class="app-icon">
+  </view>
+  
+  <!-- 加载指示器 -->
+  <view class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在登录...</text>
+  </view>
+  
+  <!-- 提示信息 -->
+  <text class="tip-text">
+    正在为您获取登录信息
+    
+  </text>
+</view>

@@ -1,0 +1,49 @@
+<!-- pages/order/pay/pay-result/pay-result.wxml -->
+<view class="pay-result-container">
+  <!-- 结果图标 -->
+  <view class="result-icon">
+    <text class="success-icon" wx:if="{{isSuccess}}">✓</text>
+    <text class="fail-icon" wx:else>✗</text>
+  </view>
+
+  <!-- 结果标题 -->
+  <view class="result-title">
+    <text wx:if="{{isSuccess}}">支付成功</text>
+    <text wx:else>支付失败</text>
+  </view>
+
+  <!-- 结果描述 -->
+  <view class="result-desc">
+    <text wx:if="{{isSuccess}}">您的订单已支付成功</text>
+    <text wx:else>您的订单支付失败，请重试</text>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="order-info" wx:if="{{orderInfo}}">
+    <view class="info-item">
+      <text class="info-label">订单编号：</text>
+      <text class="info-value">{{orderInfo.orderId}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">支付金额：</text>
+      <text class="info-value">¥{{orderInfo.amount}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">支付方式：</text>
+      <text class="info-value">{{orderInfo.paymentType === 'wechat' ? '微信支付' : '额度支付'}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="primary-btn" bindtap="onViewOrder" wx:if="{{isSuccess}}">
+      <text>查看订单</text>
+    </button>
+    <button class="primary-btn" bindtap="onRetryPayment" wx:else>
+      <text>重新支付</text>
+    </button>
+    <button class="secondary-btn" bindtap="onBackHome">
+      <text>返回首页</text>
+    </button>
+  </view>
+</view>

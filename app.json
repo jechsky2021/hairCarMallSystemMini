@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/firstLogin/firstLogin",
+    "pages/login/login",
+    "pages/index/index",
+    "pages/category/category",
+    "pages/cart/cart",
+    "pages/mine/mine",
+    "pages/goods/detail/detail",
+    "pages/goods/list/index",
+    "pages/search/search",
+    "pages/order/order",
+    "pages/order/order-confirm/order-confirm",
+    "pages/order/order-confirm/address/list/address-list",
+    "pages/order/order-confirm/address/edit/address",
+    "pages/order/pay/pay",
+    "pages/order/pay/pay-result/pay-result",
+    "pages/order/order-detail/order-detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "小程序",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#666666",
+    "selectedColor": "#FF5F15",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/category/category",
+        "text": "分类"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

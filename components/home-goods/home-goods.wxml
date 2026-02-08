@@ -1,0 +1,24 @@
+<!-- components/home-goods/home-goods.wxml -->
+<view class="goods-list" wx:if="{{goodsList.length > 0}}">
+  <view class="goods-item" wx:for="{{goodsList}}" wx:key="gsId" bindtap="onGoodsItemTap" data-item="{{item}}">
+    <image src="{{item.gsImageFile}}" class="goods-image" mode="aspectFill" />
+    <!-- 无货遮罩 -->
+    <view class="goods-out-of-stock" wx:if="{{item.gsStock <= 0}}">无货</view>
+    <view class="goods-info">
+      <text class="goods-name">{{item.gsName}}</text>
+      <view class="goods-bottom">
+        <text class="goods-price">¥{{item.gsPrice}}</text>
+        <image src="/images/icons/gouwuche-selected.png" class="add-to-cart" catch:tap="addToCart" data-item="{{item}}" wx:if="{{item.gsStock > 0}}" />
+        <view class="add-to-cart-disabled" wx:else></view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 加载更多提示 -->
+<view class="loading" wx:if="{{loading}}">
+  加载中...
+</view>
+<view class="loading" wx:if="{{!loading }}">
+  没有更多了...
+</view>

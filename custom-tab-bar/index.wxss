@@ -1,0 +1,62 @@
+.tab-bar {
+  display: flex;
+  background-color: #fff;
+  border-top: 1rpx solid #eee;
+  height: 100rpx;
+  padding-bottom: 10rpx;
+  box-sizing: border-box;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+
+.tab-bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #666666;
+}
+
+.tab-bar-item.active {
+  color: #FF5F15;
+}
+
+.tab-bar-icon {
+  margin-bottom: 8rpx;
+}
+
+/* 图片图标样式 */
+.tab-bar-icon image {
+  width: 56rpx;
+  height: 56rpx;
+  display: block;
+}
+
+.tab-bar-text {
+  font-size: 26rpx;
+}
+
+
+/* 徽章样式 */
+.tab-bar-badge {
+  position: absolute;
+  top: -10rpx;
+  right: 240rpx;
+  background-color: #ff4444;
+  color: white;
+  font-size: 20rpx;
+  min-width: 36rpx;
+  height: 36rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10rpx;
+  box-sizing: border-box;
+  line-height: 1;
+}

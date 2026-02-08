@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "home-goods": "/components/home-goods/home-goods"
+  },
+  "navigationBarTitleText": "商品列表",
+  "enablePullDownRefresh": false,
+  "backgroundTextStyle": "dark"
+}

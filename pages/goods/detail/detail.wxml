@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 商品图片轮播 -->
+  <swiper class="goods-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="5000" duration="1000">
+    <swiper-item wx:for="{{goodsDetail.images}}" wx:key="index">
+      <image src="{{item}}" class="goods-image" mode="aspectFit" bindtap="onImageTap" data-index="{{index}}" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 商品基本信息 -->
+  <view class="goods-info">
+    <view class="goods-name">{{goodsDetail.name}}</view>
+    <view class="price-sales-container">
+      <view class="goods-price">¥{{goodsDetail.price}}</view>
+      <view class="goods-sales">已售 {{goodsDetail.salesNum}} 件</view>
+    </view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tab-container">
+    <view class="tab-item {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">商品详情</view>
+    <view class="tab-item {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">产品细节图</view>
+  </view>
+
+  <!-- Tab内容 -->
+  <view class="tab-content">
+    <!-- 商品详情描述 -->
+    <view class="goods-detail" wx:if="{{currentTab === 0}}">
+      <rich-text nodes="{{goodsDetail.description}}" />
+    </view>
+
+    <!-- 产品细节图 -->
+    <view class="product-images" wx:if="{{currentTab === 1}}">
+      <view class="detail-item" wx:for="{{goodsDetail.images}}" wx:key="index">
+        <image src="{{item}}" class="detail-image" bindtap="onImageTap" data-index="{{index}}" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <!-- 数量选择器 -->
+    <view class="quantity-selector" wx:if="{{!goodsDetail.hasSpecs}}">
+      <view class="quantity-label-wrapper">
+        <view class="quantity-label">数量</view>
+        <text wx:if="{{goodsDetail.gsMultiple}}" class="min-quantity-tip">(<text class="min-quantity-number">{{goodsDetail.gsMultiple}}</text>件起售)</text>
+      </view>
+      <view class="quantity-wrapper">
+        <quantity-selector 
+          value="{{quantity}}" 
+          min="{{goodsDetail.gsMultiple || 1}}" 
+          max="{{maxStock > 0 ? maxStock : 999}}" 
+          bind:change="onQuantityChange" 
+        />
+      </view>
+    </view>
+    <view class="bottom-bar-buttons">
+      <view class="buy-btn add-to-cart" bindtap="addToCart">加入购物车</view>
+      <view class="buy-btn buy-now" bindtap="buyNow">立即购买</view>
+    </view>
+  </view>
+
+  <!-- 规格选择弹框组件 -->
+  <spec-selector 
+    wx:if="{{showSpecModal}}"
+    goods-detail="{{goodsDetail}}"
+    visible="{{showSpecModal}}"
+    bind:close="hideSpecModal"
+    bind:select="onSpecSelect"
+  />
+</view>

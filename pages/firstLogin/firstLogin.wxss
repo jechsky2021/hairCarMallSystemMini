@@ -1,0 +1,69 @@
+/* pages/firstLogin/firstLogin.wxss */
+
+/* 主容器样式 */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #ffffff;
+  padding: 0 20rpx;
+}
+
+/* 应用图标样式 */
+.app-icon {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 40rpx;
+  margin-bottom: 60rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.app-icon image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 加载指示器容器 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 加载动画 */
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 8rpx solid #f3f3f3;
+  border-top: 8rpx solid #FF5F15;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 30rpx;
+}
+
+/* 加载文字 */
+.loading-text {
+  font-size: 32rpx;
+  color: #666666;
+  text-align: center;
+}
+
+/* 加载动画定义 */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 提示信息 */
+.tip-text {
+  font-size: 28rpx;
+  color: #999999;
+  margin-top: 40rpx;
+  text-align: center;
+  line-height: 48rpx;
+}

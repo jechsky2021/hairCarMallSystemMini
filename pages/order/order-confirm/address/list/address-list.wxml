@@ -1,0 +1,36 @@
+<view class="container">
+  <!-- 地址列表 -->
+  <view class="address-list" wx:if="{{addressList.length > 0}}" >
+    <view class="address-item" wx:for="{{addressList}}" wx:key="id"  >
+      <view class="address-content" data-address="{{item}}" catchtap="selectAddress">
+        <view class="address-info">
+          <view class="name-phone">
+            <text class="name">{{item.aaName}}</text>
+            <text class="phone">{{item.aaPhone}}</text>
+            <text class="default-tag" wx:if="{{item.aaDefault}}">默认</text>
+          </view>
+          <text class="address">{{item.aaAddress}}</text>
+        </view>
+        <view class="address-buttons">
+          <text class="default-btn" catch:tap="onSetDefaultTap" data-address="{{item}}">{{item.aaDefault ? '取消默认' : '设为默认'}}</text>
+          <text class="edit-btn"  catch:tap="onEditTap" data-address="{{item}}">编辑</text>
+        </view>
+      </view>
+      <view class="address-actions" >
+        <text class="delete-btn"  catch:tap="onDeleteTap" data-id="{{item.aaId}}">删除</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空地址提示 -->
+  <view class="empty-tip" wx:else>
+    <text>暂无收货地址</text>
+  </view>
+  
+  <!-- 底部按钮栏 -->
+  <view class="bottom-bar">
+    <button class="add-btn" bindtap="onAddTap">添加新地址</button>
+  </view>
+  
+
+</view>

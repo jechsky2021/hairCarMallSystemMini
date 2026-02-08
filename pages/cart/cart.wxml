@@ -1,0 +1,78 @@
+<view class="container">
+  <!-- 购物车商品列表 -->
+  <view wx:if="{{cartList.length > 0}}">
+    <!-- 顶部操作栏 -->
+    <view class="cart-header">
+      <view class="select-all">
+        <checkbox checked="{{selectAll}}" bindtap="toggleSelectAll">全选</checkbox>
+      </view>
+      <view class="delete-selected" bindtap="deleteSelected">删除选中</view>
+    </view>
+    
+    <view class="cart-item" wx:for="{{cartList}}" wx:key="id" wx:for-item="item" wx:for-index="index">
+      <!-- 选择框 -->
+      <view class="cart-checkbox">
+        <checkbox checked="{{item.selected}}" bindtap="toggleSelect" data-index="{{index}}"></checkbox>
+      </view>
+      
+      <!-- 商品图片 -->
+      <image src="{{item.image}}" class="cart-image" />
+      
+      <!-- 商品信息 -->
+      <view class="cart-info">
+        <text class="cart-name">{{item.name}}</text>
+        <view class="cart-spec-container" bindtap="showSpecSelector" data-id="{{item.id}}" data-spec="{{item.spec}}" wx:if="{{item.spec}}">
+          <text class="cart-spec">{{item.specValues || item.spec}}</text>
+          <view class="spec-arrow"></view>
+        </view>
+        <text class="cart-price">¥{{item.price}}</text>
+        
+        <!-- 数量控制 -->
+        <view class="cart-count">
+          <quantity-selector 
+            value="{{item.quantity}}" 
+            min="1" 
+            max="999" 
+            bind:change="onQuantityChange" 
+            data-id="{{item.id}}" 
+            data-spec="{{item.spec}}" 
+          />
+        </view>
+      </view>
+      
+      <!-- 删除按钮 -->
+      <view class="cart-delete" bindtap="deleteItem" data-id="{{item.id}}" data-spec="{{item.spec}}">
+        <text>删除</text>
+      </view>
+    </view>
+    
+    <!-- 底部操作栏 -->
+    <view class="cart-total">
+      <!-- 总价 -->
+      <view class="total-price-section">
+        <text>总价：</text>
+        <text class="total-price">¥{{totalPrice}}</text>
+      </view>
+      
+      <!-- 结算按钮 -->
+      <button class="submit-order" bindtap="submitOrder">去结算</button>
+    </view>
+  </view>
+  
+  <!-- 购物车为空时显示 -->
+  <view class="cart-empty" wx:else>
+    <text>购物车为空</text>
+    <button bindtap="goToIndex">去购物</button>
+  </view>
+  
+  <!-- 规格选择弹框组件 -->
+  <spec-selector 
+    wx:if="{{showSpecModal}}"
+    goods-detail="{{currentGoodsDetail}}"
+    visible="{{showSpecModal}}"
+    selected-sku-index="{{selectedSkuIndex}}"
+    selected-quantity="{{selectedQuantity}}"
+    bind:close="hideSpecModal"
+    bind:select="onCartSpecSelect"
+  />
+</view>

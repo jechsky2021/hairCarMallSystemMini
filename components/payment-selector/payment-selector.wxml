@@ -1,0 +1,31 @@
+<!-- 支付模式选择组件 -->
+<view class="payment-selector-container" wx:if="{{show}}">
+  <view class="payment-mask" bindtap="onMaskTap" catchtouchmove="preventTouchMove"></view>
+  <view class="payment-modal">
+    <view class="payment-title">选择支付方式</view>
+    <view class="payment-options">
+      <view class="payment-option" 
+            wx:for="{{paymentOptions}}" 
+            wx:key="value" 
+            bindtap="onPaymentSelect" 
+            data-value="{{item.value}}"
+            data-name="{{item.name}}">
+        <view class="payment-info">
+          <image class="payment-icon" src="{{item.icon}}" mode="aspectFit"></image>
+          <view class="payment-text">
+            <view class="payment-name">{{item.name}}</view>
+            <view class="payment-desc" wx:if="{{item.desc}}">{{item.desc}}</view>
+          </view>
+        </view>
+        <view class="payment-selected">
+          <view class="selected-check" wx:if="{{item.value === selectedValue}}">✓</view>
+          <view class="selected-circle" wx:else></view>
+        </view>
+      </view>
+    </view>
+    <view class="payment-footer">
+      <view class="payment-cancel" bindtap="onCancel">取消</view>
+      <view class="payment-confirm" bindtap="onConfirm">确定</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+<view class="goods-list-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">{{pageTitle}}</text>
+    <view class="filter-container">
+      <view class="filter-btn" bindtap="onFilterTap">
+        <text class="filter-text">筛选</text>
+      </view>
+      <!-- 筛选小弹框 -->
+      <view class="filter-popup" wx:if="{{showFilterModal}}">
+        <view class="filter-popup-content">
+          <view class="filter-option {{priceSort === '' ? 'active' : ''}}" bindtap="onSortSelect" data-sort="">
+            <text class="option-text">默认排序</text>
+          </view>
+          <view class="filter-option {{priceSort === 0 ? 'active' : ''}}" bindtap="onSortSelect" data-sort="0">
+            <text class="option-text">价格升序</text>
+          </view>
+          <view class="filter-option {{priceSort === 1 ? 'active' : ''}}" bindtap="onSortSelect" data-sort="1">
+            <text class="option-text">价格降序</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+<!-- 商品列表组件 -->
+  <home-goods 
+    goods-list="{{goodsList}}"  
+    loading="{{loading}}"
+  />
+
+  <!-- 背景遮罩，用于点击关闭弹窗 -->
+  <view class="filter-backdrop" wx:if="{{showFilterModal}}" bindtap="onFilterClose"></view>
+
+</view>

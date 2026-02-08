@@ -1,0 +1,39 @@
+<!--pages/category/category.wxml-->
+<view class="wrap">
+  <!-- 广告位图片 -->
+  <view class="ad-container" wx:if="{{adImages[activeIndex]}}">
+    <image class="ad-image" src="{{adImages[activeIndex].gcImage}}" mode="aspectFit"></image>
+  </view>
+  
+  <view class="category-container">
+    <!-- 左侧分类列表 -->
+    <view class="category-left">
+      <view 
+        wx:for="{{categoryList}}" 
+        wx:key="gcId"
+        class="category-item {{activeIndex === index ? 'active' : ''}}"
+        bindtap="onCategoryTap" 
+        data-index="{{index}}"
+      >
+        {{item.gcName}}
+      </view>
+    </view>
+    
+    <!-- 右侧分类内容 -->
+    <view class="category-right">
+      <view class="category-content">
+        <view 
+          wx:if="{{categoryList[activeIndex]}}" 
+          wx:key="id"
+          class="category-goods-item"
+          bindtap="onGoodsItemTap"
+          data-item="{{categoryList[activeIndex]}}"
+        >
+          <image class="category-goods-image" src="{{categoryList[activeIndex].gcImage}}" mode="aspectFill"></image>
+          <view class="category-goods-name">{{categoryList[activeIndex].gcName}}</view>
+        </view>
+        
+      </view>
+    </view>
+  </view>
+</view>

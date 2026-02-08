@@ -1,0 +1,147 @@
+/* pages/login/login.wxss */
+
+/* 页面容器 */
+.login-page {
+  background-color: #fafafa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 标题栏 */
+.page-header {
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+/* 主体内容 */
+.login-content {
+  flex: 1;
+  padding: 60rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 应用图标 */
+.app-icon {
+  width: 160rpx;
+  height: 160rpx; 
+  overflow: hidden;
+  margin: 60rpx 0;
+}
+
+.app-icon image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 温馨提示 */
+.tip-section {
+  
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 60rpx;
+  width: 100%;
+   
+}
+
+.tip-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 48rpx;
+  text-align: left;
+  text-indent: 2em;
+  margin-bottom: 16rpx;
+}
+
+.tip-text:last-child {
+  margin-bottom: 0;
+}
+
+/* 登录按钮 */
+.login-button-container {
+  width: 100%;
+  margin-bottom: 60rpx;
+}
+
+.login-button {
+  width: 100%;
+  height: 100rpx;
+  background-color: #FF5F15;
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: bold;
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(255, 95, 21, 0.3);
+  transition: all 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: #FF4500;
+  box-shadow: 0 6rpx 25rpx rgba(255, 95, 21, 0.4);
+}
+
+/* 功能说明 */
+.feature-section {
+  border-radius: 20rpx;
+  padding: 40rpx;
+  width: 100%;
+}
+
+.feature-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  gap: 10rpx;
+  flex-wrap: wrap;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #666666;
+  min-width: 150rpx;
+  justify-content: center;
+}
+
+.feature-icon {
+  color: #FF5F15;
+  margin-right: 16rpx;
+  font-weight: bold;
+}
+
+.feature-text {
+  flex: 1;
+}

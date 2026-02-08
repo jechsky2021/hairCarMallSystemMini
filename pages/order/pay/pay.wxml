@@ -1,0 +1,60 @@
+<!-- pages/order/pay/pay.wxml -->
+<view class="pay-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="title">支付订单</text>
+  </view>
+
+  <!-- 订单金额 -->
+  <view class="amount-section">
+    <text class="amount-label">支付金额</text>
+    <text class="amount-value">¥{{ orderAmount }}</text>
+  </view>
+
+  <!-- 支付方式选择 -->
+  <view class="payment-section">
+    <view class="section-title">
+      <text>选择支付方式</text>
+    </view>
+
+    <!-- 微信支付 -->
+    <view class="payment-item" bindtap="onSelectPayment" data-type="wechat">
+      <view class="payment-info">
+        <view class="payment-icon">
+          <text class="icon">💳</text>
+        </view>
+        <view class="payment-detail">
+          <text class="payment-name">微信支付</text>
+          <text class="payment-desc">推荐使用，安全快捷</text>
+        </view>
+      </view>
+      <view class="payment-select">
+        <text class="selected" wx:if="{{selectedPayment === 'wechat'}}">✓</text>
+        <text class="unselected" wx:else></text>
+      </view>
+    </view>
+
+    <!-- 额度支付 -->
+    <view class="payment-item" bindtap="onSelectPayment" data-type="credit">
+      <view class="payment-info">
+        <view class="payment-icon">
+          <text class="icon">💰</text>
+        </view>
+        <view class="payment-detail">
+          <text class="payment-name">额度支付</text>
+        </view>
+      </view>
+      <view class="payment-select">
+        <text class="selected" wx:if="{{selectedPayment === 'credit'}}">✓</text>
+        <text class="unselected" wx:else></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部支付按钮 -->
+  <view class="bottom-bar">
+    <view class="pay-btn" bindtap="onConfirmPayment">
+      <text class="btn-text">确认支付</text>
+    </view>
+  </view>
+</view>

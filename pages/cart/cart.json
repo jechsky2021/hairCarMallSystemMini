@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "quantity-selector": "../../components/quantity-selector/quantity-selector",
+    "spec-selector": "../../components/spec-selector/spec-selector"
+  },
+  "navigationBarTitleText": "购物车"
+}

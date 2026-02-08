@@ -1,0 +1,93 @@
+<view class="order-detail-container">
+  <!-- 订单状态 -->
+  <view class="order-status">
+    <view class="status-text">{{orderStatus}}</view>
+    <view class="status-desc">{{statusDesc}}</view>
+  </view>
+
+  <!-- 收货地址 -->
+  <view class="address-section" wx:if="{{order.orAddresseeName || order.orAddresseePhone || order.orAddresseeAddress}}">
+    <view class="section-title">收货信息</view>
+    <view class="address-info">
+      <view class="address-top">
+        <text class="name">{{order.orAddresseeName}}</text>
+        <text class="phone">{{order.orAddresseePhone}}</text>
+      </view>
+      <text class="address">{{order.orAddresseeAddress}}</text>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="goods-section" wx:if="{{order.appletOrderDetailsVOList && order.appletOrderDetailsVOList.length > 0}}">
+    <view class="section-title">商品信息</view>
+    <view class="order-goods-list">
+      <view class="order-goods-item" wx:for="{{order.appletOrderDetailsVOList}}" wx:key="id">
+        <!-- 商品图片 -->
+        <image class="order-goods-image" src="{{item.goodsImage}}" mode="aspectFit" wx:if="{{item.goodsImage}}"></image>
+        <view class="order-goods-info">
+          <view class="order-goods-desc">
+            <text class="order-goods-name">{{item.goodsName}}</text>
+            <text class="order-goods-spec" wx:if="{{item.goodsDetailName}}">{{item.goodsDetailName}}</text>
+          </view>
+          <view class="order-goods-price">
+            <text class="price">¥{{item.displayPrice || item.goodsDetailPrice || item.goodsPrice || 0}}</text>
+            <text class="quantity">x{{item.goodsNumber || 0}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="order-info-section" wx:if="{{order.orOutTradeNo}}">
+    <view class="section-title">订单信息</view>
+    <view class="order-info">
+      <view class="info-item">
+        <text class="info-label">订单编号</text>
+        <text class="info-value">{{order.orOutTradeNo}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">下单时间</text>
+        <text class="info-value">{{order.createTime || '暂无'}}</text>
+      </view>
+      <view class="info-item" wx:if="{{order.payTime}}">
+        <text class="info-label">支付时间</text>
+        <text class="info-value">{{order.payTime}}</text>
+      </view>
+      <view class="info-item" wx:if="{{order.orRemark}}">
+        <text class="info-label">订单备注</text>
+        <text class="info-value">{{order.orRemark}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格信息 -->
+  <view class="price-section" wx:if="{{order.orAmount !== undefined}}">
+    <view class="price-item">
+      <text class="price-label">商品总价</text>
+      <text class="price-value">¥{{order.orAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section" wx:if="{{actionButtons.length > 0}}">
+    <view class="action-buttons">
+      <text class="action-btn" wx:for="{{actionButtons}}" wx:key="action" bindtap="onActionTap" data-action="{{item.action}}">
+        {{item.text}}
+      </text>
+    </view>
+  </view>
+  
+  <!-- 去我的订单按钮 -->
+  <view class="go-to-orders-section">
+    <button class="go-to-orders-btn" bindtap="onGoToOrders">去我的订单</button>
+  </view>
+
+  <!-- 支付方式选择组件 -->
+  <payment-selector 
+    show="{{showPaymentSelector}}" 
+    selected-value="{{selectedPaymentMethod}}" 
+    bindconfirm="onPaymentConfirm" 
+    bindcancel="onPaymentCancel"
+  />
+</view>

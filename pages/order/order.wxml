@@ -1,0 +1,83 @@
+<!--pages/order/order.wxml-->
+<view class="order-container">
+  <!-- 订单状态筛选 -->
+  <view class="order-filter">
+    <view class="filter-item {{filterType === 'all' ? 'active' : ''}}" bindtap="onFilterChange" data-type="all">全部</view>
+    <view class="filter-item {{filterType === 'pending' ? 'active' : ''}}" bindtap="onFilterChange" data-type="pending">待付款</view>
+    <view class="filter-item {{filterType === 'paid' ? 'active' : ''}}" bindtap="onFilterChange" data-type="paid">待发货</view>
+
+    <view class="filter-item {{filterType === 'completed' ? 'active' : ''}}" bindtap="onFilterChange" data-type="completed">已完成</view>
+  </view>
+  
+  <!-- 订单列表为空时显示 -->
+  <view class="order-empty" wx:if="{{orderList.length === 0}}">
+    <text class="order-empty-icon">📦</text>
+    <text class="order-empty-text">暂无订单</text>
+    <view class="order-empty-btn" bindtap="onGoShopping">去购物</view>
+  </view>
+  
+  <!-- 订单列表 -->
+  <view class="order-list" wx:else>
+    <view class="order-item" wx:for="{{orderList}}" wx:key="orId" bindtap="onOrderDetail" data-order-id="{{item.orOutTradeNo}}" data-or-id="{{item.orId}}" data-order="{{item}}">
+      <!-- 订单头部 -->
+      <view class="order-header">
+        
+        <text class="order-id">订单号：{{item.orOutTradeNo}}</text>
+        <view class="order-status-container">
+          <text class="order-status">{{item.statusText}}</text>
+          <text wx:if="{{item.payStatus === '1' && item.countdown > 0}}" class="countdown">支付剩余：{{item.countdownText}}</text>
+        </view>
+      </view>
+      
+      <!-- 订单商品列表 -->
+      <view class="order-goods">
+        <view class="order-goods-item" wx:for="{{item.appletOrderDetailsVOList}}" wx:for-item="goods" wx:for-index="index" wx:key="id">
+          <image class="order-goods-image" src="{{goods.goodsImage}}" mode="aspectFit" wx:if="{{goods.goodsImage}}"></image>
+          <view class="order-goods-info">
+            <text class="order-goods-name">{{goods.goodsName}}</text>
+            <text class="order-goods-spec" wx:if="{{goods.goodsDetailName}}">{{goods.goodsDetailName}}</text>
+            <view class="order-goods-price">
+              <text class="order-goods-price-value">¥{{goods.goodsDetailPrice || goods.goodsPrice || 0}}</text>
+              <text class="order-goods-quantity">x{{goods.goodsNumber || 0}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 订单底部 -->
+      <view class="order-footer">
+        <text class="order-total-price">合计：¥{{item.orAmount}}</text>
+        <view class="order-actions">
+          
+          <!-- 支付中 -->
+           <view class="order-action-btn order-action-btn-primary" wx:if="{{item.payStatus === '1' && item.countdown > 0}}" catch:tap="onPayOrder" data-order-id="{{item.orOutTradeNo}}">重新支付</view>
+          <view class="order-action-btn order-action-btn-secondary" wx:if="{{item.payStatus === '1'}}" catch:tap="onCancelOrder" data-order-id="{{item.orOutTradeNo}}">取消订单</view>
+          <!-- 支付成功 -->
+          <view class="order-action-btn order-action-btn-primary" wx:if="{{item.payStatus === '2' && (item.logisticsStatus === '1')}}" catch:tap="onConfirmReceipt" data-order-id="{{item.orOutTradeNo}}" data-merch-id="{{item.merchId}}" data-tran-id="{{item.transactionId}}">确认收货</view>
+          <view class="order-action-btn order-action-btn-danger" wx:if="{{item.payStatus === '2' && item.logisticsStatus === '0'}}" catch:tap="onRefundOrder" data-order-id="{{item.orOutTradeNo}}">申请退款</view>
+          <view class="order-action-btn order-action-btn-secondary" wx:if="{{item.payStatus === '2'}}" catch:tap="onRebuy" data-order-id="{{item.orId}}">再次购买</view>
+          <!-- 已退款 -->
+          <view class="order-action-btn order-action-btn-secondary" wx:if="{{item.payStatus === '3'}}" catch:tap="onRebuy" data-order-id="{{item.orId}}">再次购买</view>
+          <!-- 支付失败 -->
+          <view class="order-action-btn order-action-btn-primary" wx:if="{{item.payStatus === '4'}}" catch:tap="onPayOrder" data-order-id="{{item.orOutTradeNo}}">重新支付</view>
+          <view class="order-action-btn order-action-btn-secondary" wx:if="{{item.payStatus === '4'}}" catch:tap="onCancelOrder" data-order-id="{{item.orOutTradeNo}}">取消订单</view>
+          <!-- 订单关闭 -->
+          <view class="order-action-btn order-action-btn-secondary" wx:if="{{item.payStatus === '5'}}" catch:tap="onRebuy" data-order-id="{{item.orId}}">再次购买</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 没有更多数据提示 -->
+    <view class="no-more-tip" wx:if="{{showNoMore}}">
+      <text>没有更多数据了~</text>
+    </view>
+  </view>
+
+  <!-- 支付方式选择组件 -->
+  <payment-selector 
+    show="{{showPaymentSelector}}" 
+    selected-value="{{selectedPaymentMethod}}" 
+    bindconfirm="onPaymentConfirm" 
+    bindcancel="onPaymentCancel"
+  />
+</view>

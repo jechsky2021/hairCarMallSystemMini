@@ -1,0 +1,47 @@
+<view class="spec-modal" wx:if="{{showSpecModal}}">
+  <view class="modal-overlay" bindtap="hideSpecModal" catchtouchmove="preventTouchMove"></view>
+  <view class="modal-content">
+    
+    <!-- SKU列表 -->
+    <view class="sku-list">
+      <view class="sku-item {{selectedSkuIndex === index ? 'selected' : ''}}" wx:for="{{goodsDetail.skus}}" wx:for-item="skuItem" wx:key="index" data-sku-index="{{index}}" bindtap="selectSkuItem">
+        <!-- 规格图片 -->
+        <image src="{{goodsDetail.gsImageFile}}" class="sku-image" mode="aspectFit" />
+        
+        <!-- 规格信息 -->
+        <view class="sku-info">
+          <view class="sku-name">
+             {{skuItem.gdName}}
+          </view>
+          <view class="sku-bottom-row">
+            <view class="sku-price-stock">
+              <view class="sku-price">¥{{skuItem.gdPrice}}</view>
+              <view class="sku-stock">{{skuItem.gdStock > 0 ? '库存: ' + skuItem.gdStock + '件' : '无货'}}</view>
+            </view>
+            <view class="sku-quantity" wx:if="{{skuItem.gdStock > 0}}">
+              <view class="quantity-wrapper">
+                <quantity-selector 
+                  value="{{selectedSkus[index]}}" 
+                  min="{{skuItem.gdMultiple || goodsDetail.gsMultiple || 1}}" 
+                  max="{{skuItem.gdStock}}" 
+                  bind:change="onSkuQuantityChange" 
+                  data-sku-index="{{index}}" 
+                />
+                <text wx:if="{{skuItem.gdMultiple || goodsDetail.gsMultiple}}" class="min-quantity-tip">(<text class="min-quantity-number">{{skuItem.gdMultiple || goodsDetail.gsMultiple}}</text>件起售)</text>
+              </view>
+            </view>
+            <view class="sku-out-of-stock" wx:else>
+              无货
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="modal-footer">
+      <view class="buy-btn cancel" bindtap="hideSpecModal">取消</view>
+      <view class="buy-btn confirm" bindtap="confirmSelect">确认</view>
+    </view>
+  </view>
+</view>

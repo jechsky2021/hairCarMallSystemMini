@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "home-goods": "/components/home-goods/home-goods"
+  },
+  "enablePullDownRefresh": true,
+  "navigationBarTitleText": "首页"
+}
